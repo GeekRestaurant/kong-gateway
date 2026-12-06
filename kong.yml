@@ -1,0 +1,38 @@
+_format_version: "3.0"
+
+services:
+  - name: restaurant-backend
+    url: http://backend:3001
+    routes:
+      - name: menu-route
+        paths: [/api/v1/menu]
+        strip_path: false
+        methods: [GET, OPTIONS]
+      - name: orders-route
+        paths: [/api/v1/orders]
+        strip_path: false
+        methods: [GET, POST, PATCH, OPTIONS]
+      - name: kitchen-route
+        paths: [/api/v1/kitchen]
+        strip_path: false
+        methods: [GET, OPTIONS]
+      - name: display-route
+        paths: [/api/v1/display]
+        strip_path: false
+        methods: [GET, OPTIONS]
+      - name: health-route
+        paths: [/api/v1/health]
+        strip_path: false
+        methods: [GET, OPTIONS]
+
+plugins:
+  - name: cors
+    config:
+      origins: ["*"]
+      methods: [GET, POST, PATCH, OPTIONS]
+      headers: [Accept, Content-Type, Authorization, X-Staff-Key, X-Staff-Name]
+      max_age: 3600
+  - name: rate-limiting
+    config:
+      minute: 600
+      policy: local
